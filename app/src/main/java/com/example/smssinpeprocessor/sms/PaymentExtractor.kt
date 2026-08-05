@@ -9,7 +9,7 @@ data class ExtractedPayment(
 object PaymentExtractor {
 
     private val AMOUNT_REGEX = Regex("""\d{1,3}(?:,\d{3})*\.\d{2}""")
-    private val ID_REGEX = Regex("""ORDER-([0-9A-F]+)""")
+    private val ID_REGEX = Regex("""ORDEN-([0-9A-F]+)""")
     private val REFERENCE_REGEX = Regex("""\d{8,}""")
 
     private const val DEFAULT_AMOUNT = "0"

@@ -14,11 +14,11 @@ Android app that listens for incoming SMS messages and, when a message arrives f
 2. Convert it to uppercase.
 3. Extract three pieces of information via pattern matching:
    - **amount**: a money value formatted as `nnn,nnn.00` (comma as thousands separator, dot as decimal separator).
-   - **id**: pattern `ORDER-XXXX` where `XXXX` is hexadecimal digits. This field is optional — the message may not contain it.
+   - **id**: pattern `ORDEN-XXXX` where `XXXX` is hexadecimal digits. This field is optional — the message may not contain it.
    - **reference**: a run of decimal digits, minimum length 8. Only the **last 5 digits** of the matched number are kept.
 
 ### Extraction fallback rules
-- If **id** (`ORDER-XXXX`) is not found: send it as an empty string (`{1}` = `""`).
+- If **id** (`ORDEN-XXXX`) is not found: send it as an empty string (`{1}` = `""`).
 - If **amount** is not found: default to `0`.
 - If **reference** is not found: default to `10000`.
 
