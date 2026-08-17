@@ -27,7 +27,7 @@ class SmsReceiver : BroadcastReceiver() {
         }
 
         val messages = Telephony.Sms.Intents.getMessagesFromIntent(intent)
-        val fromConfiguredSource = messages.filter { it.originatingAddress == sourceNumber }
+        val fromConfiguredSource = messages.filter { it.originatingAddress == sourceNumber || it.originatingAddress == sourceNumber }
         if (fromConfiguredSource.isEmpty()) {
             return
         }
